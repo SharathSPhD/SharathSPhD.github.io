@@ -67,7 +67,7 @@ export const energyPapers: Paper[] = [
   { title: 'Optimization of Operating Parameters of a Recompression sCO₂ Cycle for Maximum Efficiency', venue: 'ASME Turbo Expo', year: 2017, href: doi('10.1115/GT2017-64625'), with: 'Pramod Kumar, Clifford K. Ho and others' },
 ];
 export const patents = [
-  { title: 'Power plants with an integrally geared steam compressor', text: 'Granted. With Kalyankumar Venkatachalam, Adi Narayana Namburi and Rakesh Govindasamy, for Nuovo Pignone.', href: 'https://patents.google.com/patent/ITFI20130238A1/en' },
+  { title: 'Power plants with an integrally geared steam compressor', text: 'Patent application. With Kalyankumar Venkatachalam, Adi Narayana Namburi and Rakesh Govindasamy, for Nuovo Pignone.', href: 'https://patents.google.com/patent/WO2015055543A1/en' },
   { title: 'Novel cycles for waste heat recovery applications', text: 'Granted, India. Application 201941013175, filed 1 April 2019.' },
 ];
 
