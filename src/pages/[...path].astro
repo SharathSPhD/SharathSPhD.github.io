@@ -1,0 +1,25 @@
+---
+// The portfolio lives at technektar.dev. Each old address here forwards to its new home.
+export const getStaticPaths = () => Object.entries({
+  '': '/', papers: '/papers/', writing: '/writing/',
+  'blog/2024/03/25/chatgpt-and-hike-to-saturn': '/blog/2024/03/25/chatgpt-and-hike-to-saturn/',
+  'blog/2024/02/15/enigma-entropy': '/blog/2024/02/15/enigma-entropy/',
+  'blog/2024/02/08/rivers-of-thought': '/blog/2024/02/08/rivers-of-thought/',
+  'blog/2024/02/08/publications': '/papers/',
+}).map(([path, to]) => ({ params: { path: path || undefined }, props: { to: `https://www.technektar.dev${to}` } }));
+const { to } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dr Sharath Sathish</title>
+    <link rel="canonical" href={to} />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <link rel="icon" type="image/png" href="/icon.png" />
+  </head>
+  <body style="font: 18px/1.6 system-ui, sans-serif; margin: 15vh auto; max-width: 32em; padding: 0 24px">
+    <p>This page has moved to <a href={to}>technektar.dev</a>.</p>
+  </body>
+</html>
