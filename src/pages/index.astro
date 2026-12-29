@@ -1,0 +1,87 @@
+---
+import Page from '../layouts/Page.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { me, technektar, work, career, education, aiPapers, made, essays, nice } from '../data';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person', name: me.name, honorificSuffix: 'PhD', url: 'https://sharathsphd.github.io/', image: 'https://sharathsphd.github.io/portrait.jpg', description: me.description,
+    jobTitle: career[0].role, worksFor: { '@type': 'Organization', name: 'Eastnets' },
+    affiliation: { '@type': 'Organization', name: 'TechNektar', url: `${technektar}/` },
+    alumniOf: ['Indian Institute of Science', 'University of York'].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+    sameAs: me.links.map((l) => l.href),
+  },
+};
+---
+<Page jsonLd={jsonLd}>
+  <div class="intro">
+    <img src="/portrait.jpg" alt="Sharath Sathish" width="132" height="132" />
+    <div>
+      <h1>I’m Sharath. I started with gyroscopes for rockets, moved to turbines, and now build AI.</h1>
+      <p>I like problems that sit between fields. What I learned keeping satellites steady and power plants efficient now shapes how I work on AI safety, reasoning and pricing.</p>
+      <p>By day I lead AI and data science in product development at Eastnets. I also founded <a href={`${technektar}/`}>TechNektar</a>, an independent practice for research, consulting and products.</p>
+      <ul class="routes">
+        <li><a href={`${technektar}/consulting/`}>Work with me</a></li>
+        <li><a href="/papers/">Read the research</a></li>
+        <li><a href="#career">See my career</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="side">
+      <h2>Selected work</h2>
+      <p class="tn soft"><img src="/butterfly.webp" alt="" />at TechNektar</p>
+    </div>
+    <div>
+      <ul class="rows">{work.map((w) => <li><h3><a href={w.href}>{w.name}</a></h3><p>{w.text}</p></li>)}</ul>
+      <p class="more"><a href={`${technektar}/research/`}>All research at TechNektar</a></p>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="side"><h2>Career</h2></div>
+    <div>
+      <ul class="rows">{career.map((c) => <li class="dated"><span class="when">{c.when}</span><div><h3>{c.where}</h3><p class="meta">{c.role}</p><p>{c.text}</p></div></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="side"><h2>Education</h2></div>
+    <ul class="rows">{education.map((e) => <li><h3>{e.name}</h3><p>{e.where}. <a href={e.href}>{e.text.replace(/\.$/, '')}</a></p></li>)}</ul>
+  </section>
+
+  <section id="papers">
+    <div class="side"><h2>Recent papers</h2></div>
+    <div>
+      <ul class="rows">{aiPapers.slice(0, 4).map((p) => <li><h3><a href={p.href}>{p.title}</a></h3><p class="meta">{p.venue}, {p.year}</p></li>)}</ul>
+      <p class="more"><a href="/papers/">All papers and patents</a></p>
+    </div>
+  </section>
+
+  <section id="made">
+    <div class="side"><h2>Book, talk, film, music</h2></div>
+    <ul class="rows">{made.map((m) => <li class="dated"><span class="when">{m.kind}</span><div><h3><a href={m.href}>{m.name}</a></h3><p>{m.text}</p></div></li>)}</ul>
+  </section>
+
+  <section id="writing">
+    <div class="side"><h2>Writing</h2></div>
+    <div>
+      <ul class="rows">{essays.slice(0, 5).map((e) => <li class="dated"><span class="when">{nice(e.date)}</span><h3><a href={e.href}>{e.title}</a></h3></li>)}</ul>
+      <p class="more"><a href="/writing/">All writing</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="side"><h2>Contact</h2><p class="soft">A project, a paper or a question.</p></div>
+    <ContactForm />
+  </section>
+</Page>
+
+<style>
+  .intro { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 28px 40px; padding-block: clamp(28px, 6vw, 60px) clamp(40px, 7vw, 72px); }
+  .intro > img { border-radius: 50%; }
+  .intro p { font-size: 20px; line-height: 1.55; margin-top: 18px; max-width: 34em; }
+  .routes { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 24px; font-weight: 700; }
+  @media (max-width: 720px) { .intro { grid-template-columns: minmax(0, 1fr); } .intro > img { width: 104px; height: 104px; } }
+</style>

@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import { aiPapers, energyPapers, patents, technektar, type Paper } from '../data';
+const groups: [string, Paper[]][] = [['AI', aiPapers], ['Energy and aerodynamics', energyPapers]];
+---
+<Page title="Papers and patents" description="Papers and patents by Sharath Sathish on AI safety, language-model reasoning, supercritical CO₂ power cycles and turbomachinery.">
+  <div class="head">
+    <h1>Papers and patents</h1>
+    <p>Two strands: how AI models think, and how to get more power from heat. Citations are on <a href="https://scholar.google.com/citations?user=dcyu5ucAAAAJ&hl=en">Google Scholar</a>.</p>
+  </div>
+  {groups.map(([name, list]) => (
+    <section>
+      <div class="side"><h2>{name}</h2></div>
+      <ul class="rows">{list.map((p) => (
+        <li>
+          <h3><a href={p.href}>{p.title}</a></h3>
+          <p class="meta">{p.venue}, {p.year}.{p.with && ` With ${p.with}.`}{p.page && <Fragment> <a href={`${technektar}/research/${p.page}/`}>In plain words</a></Fragment>}</p>
+        </li>
+      ))}</ul>
+    </section>
+  ))}
+  <section id="patents">
+    <div class="side"><h2>Patents</h2></div>
+    <ul class="rows">{patents.map((p) => <li><h3>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3><p class="meta">{p.text}</p></li>)}</ul>
+  </section>
+</Page>

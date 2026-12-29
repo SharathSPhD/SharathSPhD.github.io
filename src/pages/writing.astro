@@ -1,0 +1,18 @@
+---
+import Page from '../layouts/Page.astro';
+import { essays, posts, nice } from '../data';
+const all = [...essays, ...posts.map((p) => ({ ...p, href: `/blog/${p.slug}/` }))];
+const years = [...new Set(all.map((e) => e.date.slice(0, 4)))];
+---
+<Page title="Writing" description="Essays by Sharath Sathish on AI, engineering, causality and Indian philosophy.">
+  <div class="head">
+    <h1>Writing</h1>
+    <p>Essays on AI, engineering and old ideas that turn out to be useful. New ones appear on <a href="https://medium.com/@sharath.ai.colab">Medium</a> and <a href="https://technektar.substack.com/">Substack</a>.</p>
+  </div>
+  {years.map((y) => (
+    <section>
+      <div class="side"><h2>{y}</h2></div>
+      <ul class="rows">{all.filter((e) => e.date.startsWith(y)).map((e) => <li class="dated"><span class="when">{nice(e.date)}</span><h3><a href={e.href}>{e.title}</a></h3></li>)}</ul>
+    </section>
+  ))}
+</Page>
